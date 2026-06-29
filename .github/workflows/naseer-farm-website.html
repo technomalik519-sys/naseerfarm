@@ -1,0 +1,1144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Naseer Dairy & Agri Farm</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --soil: #3B2F1E;
+    --bark: #5C3D1E;
+    --clay: #8B5E3C;
+    --straw: #C9A96E;
+    --cream: #F5EDD8;
+    --leaf: #4A6741;
+    --sage: #7A9E6F;
+    --moss: #B5C9A8;
+    --sky: #D4E6C3;
+    --white: #FDFAF4;
+    --text-dark: #2A1F0F;
+    --text-mid: #5C4A30;
+    --text-light: #8B7355;
+    --radius: 10px;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Georgia', serif;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.7;
+  }
+
+  /* NAV */
+  nav {
+    background: var(--soil);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    padding: 0 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 64px;
+    border-bottom: 2px solid var(--clay);
+  }
+
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.2;
+  }
+
+  .nav-brand-main {
+    color: var(--cream);
+    font-size: 16px;
+    font-weight: normal;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-brand-sub {
+    color: var(--straw);
+    font-size: 11px;
+    font-family: 'Arial', sans-serif;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .nav-links {
+    display: flex;
+    gap: 28px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    color: var(--straw);
+    text-decoration: none;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--cream); }
+
+  .nav-cta {
+    background: var(--leaf);
+    color: var(--cream) !important;
+    padding: 8px 18px;
+    border-radius: 6px;
+  }
+
+  .nav-cta:hover { background: var(--sage); }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(160deg, var(--soil) 0%, #4A3520 60%, #3B4A2E 100%);
+    min-height: 88vh;
+    display: flex;
+    align-items: center;
+    padding: 80px 5%;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg-pattern {
+    position: absolute;
+    inset: 0;
+    opacity: 0.06;
+    background-image: repeating-linear-gradient(
+      45deg,
+      var(--straw) 0px, var(--straw) 1px,
+      transparent 1px, transparent 40px
+    );
+  }
+
+  .hero-content {
+    max-width: 600px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-eyebrow {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--sage);
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 32px;
+    height: 1px;
+    background: var(--sage);
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    color: var(--cream);
+    line-height: 1.15;
+    margin-bottom: 20px;
+    font-weight: normal;
+  }
+
+  .hero h1 span {
+    color: var(--straw);
+  }
+
+  .hero-desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 16px;
+    color: var(--moss);
+    margin-bottom: 36px;
+    max-width: 460px;
+    line-height: 1.8;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 13px 26px;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-green {
+    background: var(--leaf);
+    color: var(--white);
+  }
+
+  .btn-green:hover { background: #3A5633; transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--cream);
+    border: 1.5px solid var(--clay);
+  }
+
+  .btn-outline:hover { border-color: var(--straw); color: var(--straw); }
+
+  .hero-badges {
+    display: flex;
+    gap: 24px;
+    margin-top: 48px;
+    flex-wrap: wrap;
+  }
+
+  .hero-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--moss);
+  }
+
+  .hero-badge svg {
+    width: 18px;
+    height: 18px;
+    color: var(--sage);
+    flex-shrink: 0;
+  }
+
+  .hero-visual {
+    position: absolute;
+    right: 5%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 340px;
+    opacity: 0.85;
+  }
+
+  /* STRIP */
+  .strip {
+    background: var(--clay);
+    padding: 16px 5%;
+    display: flex;
+    justify-content: center;
+    gap: 48px;
+    flex-wrap: wrap;
+  }
+
+  .strip-item {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--cream);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    letter-spacing: 0.3px;
+  }
+
+  .strip-dot {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--straw);
+    flex-shrink: 0;
+  }
+
+  /* SECTIONS */
+  section { padding: 72px 5%; }
+
+  .section-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--leaf);
+    margin-bottom: 12px;
+  }
+
+  .section-title {
+    font-size: clamp(26px, 3vw, 38px);
+    color: var(--text-dark);
+    font-weight: normal;
+    margin-bottom: 10px;
+    line-height: 1.25;
+  }
+
+  .section-sub {
+    font-family: 'Arial', sans-serif;
+    font-size: 15px;
+    color: var(--text-light);
+    max-width: 480px;
+    line-height: 1.7;
+    margin-bottom: 48px;
+  }
+
+  /* PRODUCTS */
+  .products { background: var(--white); }
+
+  .products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 20px;
+  }
+
+  .product-card {
+    background: var(--cream);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid #E0D5BE;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .product-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 24px rgba(59,47,30,0.12);
+  }
+
+  .product-thumb {
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 52px;
+    position: relative;
+  }
+
+  .product-thumb-wheat { background: #EDE2C0; }
+  .product-thumb-dairy { background: #EAF3DE; }
+  .product-thumb-cattle { background: #F0E8D8; }
+  .product-thumb-veg { background: #E0EDD8; }
+
+  .product-body { padding: 18px; }
+
+  .product-name {
+    font-size: 17px;
+    color: var(--text-dark);
+    margin-bottom: 6px;
+    font-weight: normal;
+  }
+
+  .product-desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .product-badge {
+    display: inline-block;
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 20px;
+    background: var(--leaf);
+    color: var(--white);
+  }
+
+  /* WHY US */
+  .why { background: var(--sky); }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 32px;
+  }
+
+  .why-card {
+    background: var(--white);
+    border-radius: 12px;
+    padding: 28px 24px;
+    border: 1px solid #C5D8B5;
+  }
+
+  .why-icon {
+    width: 44px;
+    height: 44px;
+    background: var(--leaf);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    font-size: 22px;
+  }
+
+  .why-title {
+    font-size: 16px;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+    font-weight: normal;
+  }
+
+  .why-desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.6;
+  }
+
+  /* BLOG */
+  .blog { background: var(--white); }
+
+  .blog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+  }
+
+  .blog-card {
+    border: 1px solid #E0D5BE;
+    border-radius: 12px;
+    padding: 28px;
+    transition: border-color 0.2s;
+  }
+
+  .blog-card:hover { border-color: var(--clay); }
+
+  .blog-meta {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-light);
+    margin-bottom: 12px;
+    display: flex;
+    gap: 14px;
+  }
+
+  .blog-tag-pill {
+    color: var(--leaf);
+  }
+
+  .blog-title {
+    font-size: 18px;
+    color: var(--text-dark);
+    margin-bottom: 10px;
+    line-height: 1.35;
+    font-weight: normal;
+  }
+
+  .blog-excerpt {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-light);
+    line-height: 1.7;
+    margin-bottom: 18px;
+  }
+
+  .blog-read {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--leaf);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .blog-read:hover { color: var(--bark); }
+  .blog-read::after { content: '→'; }
+
+  /* ORDER / CONTACT */
+  .contact { background: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+    align-items: start;
+  }
+
+  @media (max-width: 720px) {
+    .contact-grid { grid-template-columns: 1fr; }
+  }
+
+  .contact-methods { display: flex; flex-direction: column; gap: 16px; margin-top: 8px; }
+
+  .contact-method {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px;
+    border: 1px solid #E0D5BE;
+    text-decoration: none;
+    transition: border-color 0.2s;
+  }
+
+  .contact-method:hover { border-color: var(--clay); }
+
+  .cm-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    flex-shrink: 0;
+  }
+
+  .cm-icon-wa { background: #DCF8C6; }
+  .cm-icon-visit { background: var(--sky); }
+
+  .cm-label {
+    font-size: 14px;
+    color: var(--text-dark);
+    margin-bottom: 3px;
+  }
+
+  .cm-sub {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    color: var(--text-light);
+    line-height: 1.5;
+  }
+
+  /* ORDER FORM */
+  .order-form { display: flex; flex-direction: column; gap: 14px; }
+
+  .form-title {
+    font-size: 20px;
+    color: var(--text-dark);
+    margin-bottom: 4px;
+    font-weight: normal;
+  }
+
+  .form-sub {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-light);
+    margin-bottom: 8px;
+  }
+
+  .form-group { display: flex; flex-direction: column; gap: 6px; }
+
+  .form-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+  }
+
+  .form-input, .form-select, .form-textarea {
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    color: var(--text-dark);
+    background: var(--white);
+    border: 1px solid #C5B89A;
+    border-radius: 8px;
+    padding: 10px 14px;
+    outline: none;
+    transition: border-color 0.2s;
+    width: 100%;
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--leaf);
+    box-shadow: 0 0 0 3px rgba(74,103,65,0.12);
+  }
+
+  .form-textarea { resize: vertical; min-height: 90px; }
+
+  .payment-section { display: flex; flex-direction: column; gap: 8px; }
+
+  .payment-label {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+    margin-bottom: 2px;
+  }
+
+  .payment-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+
+  .payment-option {
+    position: relative;
+  }
+
+  .payment-option input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .payment-option label {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px 8px;
+    border: 1.5px solid #C5B89A;
+    border-radius: 8px;
+    cursor: pointer;
+    background: var(--white);
+    transition: all 0.2s;
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    color: var(--text-mid);
+    text-align: center;
+    line-height: 1.3;
+  }
+
+  .payment-option label:hover {
+    border-color: var(--leaf);
+    background: #F0F5EC;
+  }
+
+  .payment-option input[type="radio"]:checked + label {
+    border-color: var(--leaf);
+    background: #EAF3DE;
+    color: var(--leaf);
+    font-weight: bold;
+  }
+
+  .payment-icon {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  .payment-details {
+    display: none;
+    background: #EAF3DE;
+    border: 1px solid #B5C9A8;
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: var(--text-mid);
+    line-height: 1.7;
+  }
+
+  .payment-details.visible { display: block; }
+
+  .payment-details strong {
+    color: var(--text-dark);
+    font-size: 13px;
+  }
+
+  .form-submit {
+    background: var(--leaf);
+    color: var(--white);
+    border: none;
+    padding: 13px;
+    border-radius: 8px;
+    font-family: 'Arial', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin-top: 4px;
+  }
+
+  .form-submit:hover { background: #3A5633; }
+
+  /* FOOTER */
+  footer {
+    background: var(--soil);
+    padding: 48px 5% 28px;
+    color: var(--straw);
+  }
+
+  .footer-top {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    margin-bottom: 40px;
+    padding-bottom: 40px;
+    border-bottom: 1px solid #4A3520;
+  }
+
+  @media (max-width: 720px) {
+    .footer-top { grid-template-columns: 1fr; }
+  }
+
+  .footer-brand-name {
+    font-size: 20px;
+    color: var(--cream);
+    margin-bottom: 10px;
+    font-weight: normal;
+  }
+
+  .footer-brand-desc {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: #8B7A60;
+    line-height: 1.7;
+    max-width: 300px;
+  }
+
+  .footer-col-title {
+    font-family: 'Arial', sans-serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--clay);
+    margin-bottom: 16px;
+  }
+
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+
+  .footer-links a {
+    font-family: 'Arial', sans-serif;
+    font-size: 13px;
+    color: #8B7A60;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--cream); }
+
+  .footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .footer-copy {
+    font-family: 'Arial', sans-serif;
+    font-size: 12px;
+    color: #5C4A30;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 900px) {
+    .hero-visual { display: none; }
+    .nav-links { display: none; }
+  }
+
+  @media (max-width: 600px) {
+    section { padding: 52px 6%; }
+    .hero { padding: 60px 6%; min-height: auto; }
+    .strip { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-brand" href="#">
+    <svg class="nav-brand-icon" viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <circle cx="18" cy="18" r="17" stroke="#8B5E3C" stroke-width="1.5"/>
+      <path d="M18 8 C14 12, 10 14, 10 20 C10 25, 13 28, 18 28 C23 28, 26 25, 26 20 C26 14, 22 12, 18 8Z" fill="#4A6741"/>
+      <path d="M18 14 L18 28" stroke="#C9A96E" stroke-width="1" stroke-dasharray="2,2"/>
+      <path d="M14 19 C16 17, 18 18, 20 16" stroke="#C9A96E" stroke-width="1.5" stroke-linecap="round"/>
+    </svg>
+    <div class="nav-brand-text">
+      <span class="nav-brand-main">Naseer Dairy & Agri Farm</span>
+      <span class="nav-brand-sub">Est. Multan, Punjab</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#blog">Updates</a></li>
+    <li><a href="#contact" class="nav-cta">Order now</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">Multan, Punjab · Est. Family Farm</div>
+    <h1>Grown with care,<br><span>harvested with pride</span></h1>
+    <p class="hero-desc">From fresh dairy and wheat fields to seasonal vegetables and healthy livestock — Naseer Dairy & Agri Farm brings the finest produce directly from our land to your home.</p>
+    <div class="hero-actions">
+      <a href="#contact" class="btn btn-green">Place an order</a>
+      <a href="#products" class="btn btn-outline">See our products</a>
+    </div>
+    <div class="hero-badges">
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        Farm-fresh quality
+      </div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        Weekly delivery
+      </div>
+      <div class="hero-badge">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/></svg>
+        Family owned
+      </div>
+    </div>
+  </div>
+
+  <!-- decorative farm illustration -->
+  <svg class="hero-visual" viewBox="0 0 340 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Ground -->
+    <ellipse cx="170" cy="260" rx="160" ry="20" fill="#2A1F0F" opacity="0.4"/>
+    <!-- Barn -->
+    <rect x="100" y="140" width="120" height="100" fill="#6B3A2A"/>
+    <polygon points="100,140 160,90 220,140" fill="#8B4A35"/>
+    <rect x="140" y="185" width="40" height="55" fill="#3B2010"/>
+    <rect x="108" y="155" width="30" height="25" fill="#4A2515" rx="2"/>
+    <rect x="182" y="155" width="30" height="25" fill="#4A2515" rx="2"/>
+    <!-- Silo -->
+    <rect x="230" y="160" width="40" height="80" fill="#8B7A55"/>
+    <ellipse cx="250" cy="160" rx="20" ry="8" fill="#A09060"/>
+    <!-- Wheat stalks -->
+    <g opacity="0.7">
+      <line x1="40" y1="240" x2="40" y2="180" stroke="#C9A96E" stroke-width="2"/>
+      <ellipse cx="40" cy="178" rx="6" ry="14" fill="#C9A96E" transform="rotate(-5 40 178)"/>
+      <line x1="58" y1="245" x2="58" y2="178" stroke="#C9A96E" stroke-width="2"/>
+      <ellipse cx="58" cy="176" rx="6" ry="14" fill="#C9A96E" transform="rotate(8 58 176)"/>
+      <line x1="76" y1="243" x2="76" y2="182" stroke="#C9A96E" stroke-width="2"/>
+      <ellipse cx="76" cy="180" rx="6" ry="14" fill="#C9A96E" transform="rotate(-3 76 180)"/>
+    </g>
+    <!-- Trees -->
+    <rect x="280" y="210" width="8" height="40" fill="#5C3D1E"/>
+    <circle cx="284" cy="195" r="26" fill="#3B5A2E"/>
+    <circle cx="272" cy="205" r="18" fill="#4A6741"/>
+    <!-- Cow silhouette -->
+    <ellipse cx="160" cy="245" rx="28" ry="16" fill="#4A3520"/>
+    <ellipse cx="148" cy="237" rx="14" ry="10" fill="#4A3520"/>
+    <rect x="140" y="256" width="5" height="10" fill="#3B2810"/>
+    <rect x="150" y="256" width="5" height="10" fill="#3B2810"/>
+    <rect x="165" y="256" width="5" height="10" fill="#3B2810"/>
+    <rect x="175" y="256" width="5" height="10" fill="#3B2810"/>
+    <!-- Sun -->
+    <circle cx="290" cy="60" r="30" fill="#C9A96E" opacity="0.25"/>
+    <circle cx="290" cy="60" r="20" fill="#C9A96E" opacity="0.35"/>
+    <!-- Fence -->
+    <line x1="30" y1="250" x2="90" y2="250" stroke="#6B5030" stroke-width="2"/>
+    <line x1="35" y1="240" x2="35" y2="260" stroke="#6B5030" stroke-width="2"/>
+    <line x1="55" y1="240" x2="55" y2="260" stroke="#6B5030" stroke-width="2"/>
+    <line x1="75" y1="240" x2="75" y2="260" stroke="#6B5030" stroke-width="2"/>
+  </svg>
+</section>
+
+<!-- STRIP -->
+<div class="strip">
+  <div class="strip-item"><span class="strip-dot"></span>Fresh milk available daily</div>
+  <div class="strip-item"><span class="strip-dot"></span>Wheat & grains harvested seasonally</div>
+  <div class="strip-item"><span class="strip-dot"></span>WhatsApp orders welcomed</div>
+  <div class="strip-item"><span class="strip-dot"></span>Farm visits on weekends</div>
+</div>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-label">What we grow & raise</div>
+  <h2 class="section-title">Pure produce, straight from the farm</h2>
+  <p class="section-sub">Everything we sell is raised or grown on our own land — no middlemen, no compromise on quality.</p>
+
+  <div class="products-grid">
+    <div class="product-card">
+      <div class="product-thumb product-thumb-dairy">🥛</div>
+      <div class="product-body">
+        <div class="product-name">Fresh Milk & Dairy</div>
+        <div class="product-desc">Pure cow milk collected fresh every morning. Available daily in litre quantities for families and businesses.</div>
+        <span class="product-badge">Daily fresh</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb product-thumb-wheat">🌾</div>
+      <div class="product-body">
+        <div class="product-name">Wheat & Grains</div>
+        <div class="product-desc">Locally grown wheat harvested at peak ripeness. Ideal for home flour milling and bulk purchase.</div>
+        <span class="product-badge">Seasonal harvest</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb product-thumb-veg">🥬</div>
+      <div class="product-body">
+        <div class="product-name">Seasonal Vegetables</div>
+        <div class="product-desc">Naturally grown vegetables with no artificial inputs. Varieties change with the season.</div>
+        <span class="product-badge">Organic</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <div class="product-thumb product-thumb-cattle">🐄</div>
+      <div class="product-body">
+        <div class="product-name">Livestock & Cattle</div>
+        <div class="product-desc">Healthy, well-fed cattle raised on open pasture. Available for purchase during Eid and year-round.</div>
+        <span class="product-badge">Qurbani ready</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="why" id="about">
+  <div class="section-label">Our story</div>
+  <h2 class="section-title">About Naseer Dairy &amp; Agri Farm</h2>
+  <p class="section-sub">A personal commitment to honest, natural farming — built over more than a decade on the fertile lands of Multan, Punjab.</p>
+
+  <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: start; margin-bottom: 48px;">
+    <div>
+      <p style="font-family: Georgia, serif; font-size: 17px; color: #2A1F0F; line-height: 1.8; margin-bottom: 18px;">
+        My name is Naseer, and for over a decade I have been working this land in Multan with my own hands, my own sweat, and a deep belief that people deserve to know exactly where their food comes from.
+      </p>
+      <p style="font-family: Arial, sans-serif; font-size: 14px; color: #5C4A30; line-height: 1.8; margin-bottom: 18px;">
+        What started as a modest dairy operation has grown into a 300-acre farm producing fresh milk, wheat, seasonal vegetables, and healthy livestock — all raised and grown without artificial chemicals or shortcuts.
+      </p>
+      <p style="font-family: Arial, sans-serif; font-size: 14px; color: #5C4A30; line-height: 1.8;">
+        I run this farm alone, which means every animal is my responsibility, every crop is my care, and every customer is my neighbour. When you order from Naseer Farm, you are dealing directly with the person who grew it — no agents, no middlemen, no mystery.
+      </p>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      <div style="background: #FDFAF4; border-radius: 12px; border: 1px solid #C5D8B5; padding: 20px; display: flex; gap: 16px; align-items: flex-start;">
+        <div style="font-size: 28px; flex-shrink: 0;">🌿</div>
+        <div>
+          <div style="font-size: 15px; color: #2A1F0F; margin-bottom: 4px;">Natural &amp; chemical-free</div>
+          <div style="font-family: Arial, sans-serif; font-size: 13px; color: #8B7355; line-height: 1.6;">No pesticides, no artificial growth hormones. The soil and the animals are treated with the care they deserve.</div>
+        </div>
+      </div>
+      <div style="background: #FDFAF4; border-radius: 12px; border: 1px solid #C5D8B5; padding: 20px; display: flex; gap: 16px; align-items: flex-start;">
+        <div style="font-size: 28px; flex-shrink: 0;">🐄</div>
+        <div>
+          <div style="font-size: 15px; color: #2A1F0F; margin-bottom: 4px;">Animal welfare first</div>
+          <div style="font-family: Arial, sans-serif; font-size: 13px; color: #8B7355; line-height: 1.6;">Livestock are raised on open pasture with proper feed, space, and care — healthy animals produce the best milk and meat.</div>
+        </div>
+      </div>
+      <div style="background: #FDFAF4; border-radius: 12px; border: 1px solid #C5D8B5; padding: 20px; display: flex; gap: 16px; align-items: flex-start;">
+        <div style="font-size: 28px; flex-shrink: 0;">🏘️</div>
+        <div>
+          <div style="font-size: 15px; color: #2A1F0F; margin-bottom: 4px;">Serving the community</div>
+          <div style="font-family: Arial, sans-serif; font-size: 13px; color: #8B7355; line-height: 1.6;">Affordable, fresh produce for local families in Multan and surrounding areas. Good food should not be a luxury.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;">
+    <div style="background: #FDFAF4; border-radius: 12px; padding: 24px; text-align: center; border: 1px solid #C5D8B5;">
+      <div style="font-size: 32px; font-weight: normal; color: #4A6741; font-family: Georgia, serif;">300+</div>
+      <div style="font-family: Arial, sans-serif; font-size: 12px; color: #8B7355; margin-top: 4px;">Acres of farmland</div>
+    </div>
+    <div style="background: #FDFAF4; border-radius: 12px; padding: 24px; text-align: center; border: 1px solid #C5D8B5;">
+      <div style="font-size: 32px; font-weight: normal; color: #4A6741; font-family: Georgia, serif;">10+</div>
+      <div style="font-family: Arial, sans-serif; font-size: 12px; color: #8B7355; margin-top: 4px;">Years of farming</div>
+    </div>
+    <div style="background: #FDFAF4; border-radius: 12px; padding: 24px; text-align: center; border: 1px solid #C5D8B5;">
+      <div style="font-size: 32px; font-weight: normal; color: #4A6741; font-family: Georgia, serif;">8+</div>
+      <div style="font-family: Arial, sans-serif; font-size: 12px; color: #8B7355; margin-top: 4px;">Products we grow &amp; raise</div>
+    </div>
+    <div style="background: #FDFAF4; border-radius: 12px; padding: 24px; text-align: center; border: 1px solid #C5D8B5;">
+      <div style="font-size: 32px; font-weight: normal; color: #4A6741; font-family: Georgia, serif;">100%</div>
+      <div style="font-family: Arial, sans-serif; font-size: 12px; color: #8B7355; margin-top: 4px;">Natural, no additives</div>
+    </div>
+  </div>
+</section>
+
+<!-- BLOG -->
+<section class="blog" id="blog">
+  <div class="section-label">From the farm</div>
+  <h2 class="section-title">Seasonal updates & farm news</h2>
+  <p class="section-sub">We share what's growing, what's ready, and what's happening on the farm.</p>
+
+  <div class="blog-grid">
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span>June 2026</span>
+        <span class="blog-tag-pill">Harvest</span>
+      </div>
+      <div class="blog-title">Wheat harvest is underway — stock up early</div>
+      <div class="blog-excerpt">The wheat fields are golden and we've begun harvesting. Fresh wheat flour will be available for bulk orders from this week. Contact us on WhatsApp to reserve your quantity.</div>
+      <a href="#" class="blog-read">Read more</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span>May 2026</span>
+        <span class="blog-tag-pill">Dairy</span>
+      </div>
+      <div class="blog-title">New cows joining the herd this summer</div>
+      <div class="blog-excerpt">We've added healthy new cattle to the dairy herd, which means more fresh milk availability from July. Daily morning delivery slots are opening up for new customers.</div>
+      <a href="#" class="blog-read">Read more</a>
+    </div>
+    <div class="blog-card">
+      <div class="blog-meta">
+        <span>April 2026</span>
+        <span class="blog-tag-pill">Livestock</span>
+      </div>
+      <div class="blog-title">Eid ul Adha cattle — bookings now open</div>
+      <div class="blog-excerpt">Our cattle are healthy, well-fed, and Qurbani-ready. We offer a range of sizes to suit all budgets. Reserve early to secure your choice before stock runs out.</div>
+      <a href="#" class="blog-read">Read more</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT / ORDER -->
+<section class="contact" id="contact">
+  <div class="section-label">Get in touch</div>
+  <h2 class="section-title">Place an order or visit the farm</h2>
+  <p class="section-sub">We respond quickly on WhatsApp. You can also fill out the form and we'll get back to you within 24 hours.</p>
+
+  <div class="contact-grid">
+    <div>
+      <div class="contact-methods">
+        <a href="https://wa.me/923001234567" class="contact-method">
+          <div class="cm-icon cm-icon-wa">💬</div>
+          <div>
+            <div class="cm-label">WhatsApp us</div>
+            <div class="cm-sub">Message us directly to place an order or ask about availability. We reply fast.</div>
+          </div>
+        </a>
+        <a href="#" class="contact-method">
+          <div class="cm-icon cm-icon-visit">🚜</div>
+          <div>
+            <div class="cm-label">Visit the farm</div>
+            <div class="cm-sub">We welcome visitors on Fridays and weekends. Come see the fields and animals for yourself — bring the family.</div>
+          </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="order-form">
+      <div class="form-title">Send an order request</div>
+      <div class="form-sub">Fill in the form and we'll confirm your order by WhatsApp or phone.</div>
+      <div class="form-group">
+        <label class="form-label">Your name</label>
+        <input class="form-input" type="text" placeholder="e.g. Ahmed Khan">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Phone / WhatsApp number</label>
+        <input class="form-input" type="tel" placeholder="03xx-xxxxxxx">
+      </div>
+      <div class="form-group">
+        <label class="form-label">What are you interested in?</label>
+        <select class="form-select">
+          <option value="">Select a product</option>
+          <option>Fresh milk (daily)</option>
+          <option>Wheat & grains (bulk)</option>
+          <option>Seasonal vegetables</option>
+          <option>Livestock / cattle</option>
+          <option>Multiple products</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message or quantity needed</label>
+        <textarea class="form-textarea" placeholder="Tell us what you need and we'll get back to you promptly..."></textarea>
+      </div>
+      <div class="payment-section">
+        <div class="payment-label">Payment method</div>
+        <div class="payment-options">
+          <div class="payment-option">
+            <input type="radio" name="payment" id="pay-jazzcash" value="jazzcash" onchange="showPayment('jazzcash')">
+            <label for="pay-jazzcash">
+              <span class="payment-icon">📱</span>
+              JazzCash
+            </label>
+          </div>
+          <div class="payment-option">
+            <input type="radio" name="payment" id="pay-easypaisa" value="easypaisa" onchange="showPayment('easypaisa')">
+            <label for="pay-easypaisa">
+              <span class="payment-icon">💚</span>
+              Easypaisa
+            </label>
+          </div>
+          <div class="payment-option">
+            <input type="radio" name="payment" id="pay-bank" value="bank" onchange="showPayment('bank')">
+            <label for="pay-bank">
+              <span class="payment-icon">🏦</span>
+              Bank Transfer
+            </label>
+          </div>
+        </div>
+        <div class="payment-details" id="details-jazzcash">
+          <strong>JazzCash Account</strong><br>
+          Account name: <strong>Naseer Farm</strong><br>
+          Mobile number: <strong>03XX-XXXXXXX</strong><br>
+          Send payment and share screenshot on WhatsApp to confirm your order.
+        </div>
+        <div class="payment-details" id="details-easypaisa">
+          <strong>Easypaisa Account</strong><br>
+          Account name: <strong>Naseer Farm</strong><br>
+          Mobile number: <strong>03XX-XXXXXXX</strong><br>
+          Send payment and share screenshot on WhatsApp to confirm your order.
+        </div>
+        <div class="payment-details" id="details-bank">
+          <strong>Bank Transfer</strong><br>
+          Bank: <strong>HBL / MCB / UBL</strong><br>
+          Account title: <strong>Naseer Dairy &amp; Agri Farm</strong><br>
+          Account number: <strong>XXXX-XXXX-XXXX</strong><br>
+          Share transfer receipt on WhatsApp after payment.
+        </div>
+      </div>
+      <button class="form-submit">Send order request →</button>
+    </div>
+  </div>
+</section>
+<script>
+  function showPayment(method) {
+    document.querySelectorAll('.payment-details').forEach(function(el) {
+      el.classList.remove('visible');
+    });
+    var el = document.getElementById('details-' + method);
+    if (el) el.classList.add('visible');
+  }
+</script>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Naseer Dairy & Agri Farm</div>
+      <div class="footer-brand-desc">A family farm in Multan, Punjab — producing fresh milk, wheat, vegetables, and livestock with care and honesty since generations.</div>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick links</div>
+      <ul class="footer-links">
+        <li><a href="#products">Our products</a></li>
+        <li><a href="#about">About the farm</a></li>
+        <li><a href="#blog">Farm updates</a></li>
+        <li><a href="#contact">Order / Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Products</div>
+      <ul class="footer-links">
+        <li><a href="#">Fresh milk</a></li>
+        <li><a href="#">Wheat & grains</a></li>
+        <li><a href="#">Vegetables</a></li>
+        <li><a href="#">Cattle</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2026 Naseer Dairy & Agri Farm · Multan, Punjab, Pakistan</div>
+    <div class="footer-copy">Built with care for the farm</div>
+  </div>
+</footer>
+
+</body>
+</html>
